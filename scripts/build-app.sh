@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 [ -f "$ROOT/setup.py" ] || { echo "setup.py não encontrado em $ROOT"; exit 1; }
 
-VERSION="${VERSION:-0.1.0}"
+VERSION="${VERSION:-0.2.0}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
 APP="dist/Udjath.app"
 ZIP="dist/Udjath-$VERSION.zip"

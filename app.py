@@ -45,6 +45,19 @@ class UdjathApp(rumps.App):
             header.set_callback(None)
             self.menu.add(header)
 
+            pbp_mode = None if display.is_builtin else dm.find_pbp_mode(display.display_id)
+            if pbp_mode is not None:
+                pbp_item = rumps.MenuItem(
+                    f"    PBP (ecrã dividido, sem faixas pretas): {pbp_mode.label}",
+                    callback=self._make_switch_handler(
+                        display.display_id, pbp_mode.width, pbp_mode.height, pbp_mode
+                    ),
+                )
+                if current is not None and (pbp_mode.width, pbp_mode.height) == (current.width, current.height):
+                    pbp_item.state = 1
+                self.menu.add(pbp_item)
+                self.menu.add(None)
+
             available = {(m.width, m.height) for m in dm.list_modes(display.display_id)}
             for width, height in KNOWN_RESOLUTIONS:
                 label = f"    {width} x {height}"
@@ -103,9 +116,9 @@ class UdjathApp(rumps.App):
 
         return handler
 
-    def _make_switch_handler(self, display_id: int, width: int, height: int):
+    def _make_switch_handler(self, display_id: int, width: int, height: int, mode=None):
         def handler(_sender):
-            self.switch_resolution(display_id, width, height)
+            self.switch_resolution(display_id, width, height, mode)
 
         return handler
 
@@ -115,9 +128,9 @@ class UdjathApp(rumps.App):
 
         return handler
 
-    def switch_resolution(self, display_id: int, width: int, height: int):
+    def switch_resolution(self, display_id: int, width: int, height: int, mode=None):
         previous_mode = dm.get_current_mode(display_id)
-        target_mode = dm.find_mode(display_id, width, height)
+        target_mode = mode or dm.find_mode(display_id, width, height)
         if target_mode is None:
             rumps.alert(
                 title="Resolução indisponível",

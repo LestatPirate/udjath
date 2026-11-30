@@ -9,11 +9,16 @@ key, not a linked private symbol.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import Quartz
 
 _SHOW_HIDPI_OPTS = {"kCGDisplayShowLowResolutionModes": True}
+
+# How far (in log aspect ratio) a mode may be from the half-panel shape and
+# still count as a PBP mode: ~10%, enough for 5:4 on a 21:9 panel.
+_PBP_MAX_ASPECT_DISTANCE = 0.10
 
 
 @dataclass(frozen=True)
@@ -91,6 +96,42 @@ def find_mode(display_id: int, width: int, height: int) -> ResolutionMode | None
         if mode.width == width and mode.height == height:
             return mode
     return None
+
+
+def find_pbp_mode(display_id: int) -> ResolutionMode | None:
+    """Best mode for Picture-by-Picture (PBP) on an ultrawide monitor.
+
+    In PBP each input gets half of the panel (e.g. 1720 x 1440 on a
+    3440 x 1440 panel), so the usual 16:9 signal is letterboxed. Monitors
+    rarely advertise that exact half-panel mode; this picks the advertised
+    mode whose shape is closest to it, so the image fills the half without
+    black bars. Returns None when the display isn't an ultrawide or no
+    mode is close enough.
+    """
+    raw_modes = Quartz.CGDisplayCopyAllDisplayModes(display_id, _SHOW_HIDPI_OPTS) or []
+    modes = [
+        _to_resolution_mode(display_id, m)
+        for m in raw_modes
+        if Quartz.CGDisplayModeIsUsableForDesktopGUI(m)
+    ]
+    modes = [m for m in modes if m.pixel_width == m.width and m.height >= 720]
+    if not modes:
+        return None
+    native = max(modes, key=lambda m: (m.width * m.height, m.width))
+    if native.width / native.height < 2:
+        return None
+    half_aspect = (native.width / 2) / native.height
+
+    def distance(m: ResolutionMode) -> float:
+        return abs(math.log((m.width / m.height) / half_aspect))
+
+    closest = min(distance(m) for m in modes)
+    if closest > _PBP_MAX_ASPECT_DISTANCE:
+        return None
+    candidates = [m for m in modes if distance(m) - closest < 1e-6]
+    # More pixels first; then the refresh rate nearest to 60 Hz, the one
+    # every source and every monitor's PBP scaler is sure to handle.
+    return max(candidates, key=lambda m: (m.width * m.height, -abs(m.refresh_rate - 60)))
 
 
 def set_mode(mode: ResolutionMode) -> None:

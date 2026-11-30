@@ -12,7 +12,7 @@
 
 <br>
 
-[![Descarregar](https://img.shields.io/badge/DESCARREGAR-v0.1.0-111111?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+[![Descarregar](https://img.shields.io/badge/DESCARREGAR-v0.2.0-111111?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
 [![Site](https://img.shields.io/badge/SITE-lestatpirate.github.io%2Fudjath-111111?style=for-the-badge&logo=github&logoColor=white)](https://lestatpirate.github.io/udjath/)
 [![Licença](https://img.shields.io/badge/LICEN%C3%87A-MIT-111111?style=for-the-badge)](LICENSE)
 [![Apoiar](https://img.shields.io/badge/APOIAR-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/lestat013)
@@ -34,6 +34,7 @@ App de barra de menu para macOS que muda a resolução do ecrã (interno ou exte
 - **Todos os ecrãs num menu**, com a resolução atual assinalada. A app não tem ícone no Dock.
 - **Resoluções comuns pré-definidas** (1920x1080, 2560x1440, 3440x1440, 3840x2160, entre outras). As que o ecrã ligado não suporta aparecem desativadas.
 - **Modos HiDPI escondidos**: mostra as resoluções escaladas que o macOS não apresenta por omissão.
+- **Modo PBP para ultrawide**: com o monitor em ecrã dividido (*Picture by Picture*), cada entrada fica com metade do painel e a imagem 16:9 aparece com faixas pretas em cima e em baixo. A entrada **PBP** escolhe a resolução anunciada pelo monitor que melhor preenche essa metade (por exemplo, 1280x1024 num painel 3440x1440).
 - **Reversão automática**: 15 segundos para confirmar a nova resolução; senão, volta à anterior.
 - **Renomear um ecrã** ao nível do sistema (ver abaixo).
 - **Ícones à escolha** no menu **Ícone**: o ícone da app (Clássico, Ultrawide ou Turquesa) e o da barra de menu (Olho de Hórus, com pupila ou com ecrã).
@@ -79,6 +80,7 @@ A macOS menu bar app that switches the display resolution (built-in or external)
 - **Every display in one menu**, with the current resolution checked. The app has no Dock icon.
 - **Common resolutions built in** (1920x1080, 2560x1440, 3440x1440, 3840x2160, among others). Those the connected display does not support are shown disabled.
 - **Hidden HiDPI modes**: shows the scaled resolutions macOS does not present by default.
+- **PBP mode for ultrawides**: with the monitor in split screen (Picture by Picture), each input gets half of the panel and a 16:9 image shows black bars above and below. The **PBP** entry picks the resolution advertised by the monitor that best fills that half (for example, 1280x1024 on a 3440x1440 panel).
 - **Automatic revert**: 15 seconds to confirm the new resolution; otherwise it goes back.
 - **Rename a display** at system level, through the macOS administrator password dialog. It takes effect after reconnecting the monitor or logging out.
 - **Your choice of icon** in the **Ícone** menu: the app icon (Classic, Ultrawide or Turquoise) and the menu bar icon.
