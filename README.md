@@ -68,6 +68,8 @@ Cada ecrã tem a opção **«Renomear este ecrã...»**, que grava um nome novo 
 
 **[Toth](https://lestatpirate.github.io/toth/pt/)**: captura, anota, grava e edita o ecrã no Mac, numa só app, gratuita e livre.
 
+**[Akheth](https://lestatpirate.github.io/akheth/pt/)**: discos NTFS (Windows) prontos para escrita no Mac assim que os ligas, sem senha a cada disco. Gratuito e livre (MIT).
+
 <br>
 
 ## English
@@ -102,6 +104,8 @@ A macOS menu bar app that switches the display resolution (built-in or external)
 ### By the same author
 
 **[Toth](https://lestatpirate.github.io/toth/)**: capture, annotate, record and edit your screen on the Mac, in one free, open-source app.
+
+**[Akheth](https://lestatpirate.github.io/akheth/)**: Windows (NTFS) drives ready to write on the Mac as soon as you plug them in, no password for every drive. Free and open source (MIT).
 
 <br>
 
