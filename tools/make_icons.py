@@ -3,7 +3,8 @@
     ./venv/bin/python3 tools/make_icons.py
 
 Produz icons/AppIcon-*.png (512 px, escolhidos no menu "Ícone"), icons/menubar-*.png
-(barra de menu, "template images") e icons/Udjath.icns (ícone do .app, o Clássico).
+(o mesmo ícone sem a margem, para a barra de menu) e icons/Udjath.icns (ícone do
+.app, o Clássico).
 """
 
 from __future__ import annotations
@@ -30,7 +31,11 @@ ICNS_SOURCE = "AppIcon-Classico"
 ICNS_SIZES = [16, 32, 128, 256, 512]
 
 
-def render(svg: Path, png: Path, pixels: int) -> None:
+# O corpo do ícone na tela de 1024 dos SVG (grelha de ícones do macOS: 824 de corpo, 100 de margem).
+ICON_BODY = NSMakeRect(100, 100, 824, 824)
+
+
+def render(svg: Path, png: Path, pixels: int, source=NSZeroRect) -> None:
     image = NSImage.alloc().initWithContentsOfFile_(str(svg))
     if image is None:
         raise RuntimeError(f"não foi possível ler {svg}")
@@ -40,7 +45,7 @@ def render(svg: Path, png: Path, pixels: int) -> None:
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.setCurrentContext_(NSGraphicsContext.graphicsContextWithBitmapImageRep_(rep))
     image.drawInRect_fromRect_operation_fraction_(
-        NSMakeRect(0, 0, pixels, pixels), NSZeroRect, NSCompositingOperationSourceOver, 1.0
+        NSMakeRect(0, 0, pixels, pixels), source, NSCompositingOperationSourceOver, 1.0
     )
     NSGraphicsContext.restoreGraphicsState()
     rep.representationUsingType_properties_(NSPNGFileType, {}).writeToFile_atomically_(str(png), True)
@@ -57,10 +62,11 @@ def make_icns(svg: Path, icns: Path) -> None:
 
 
 def main() -> None:
-    for svg in sorted((ICONS / "src").glob("*.svg")):
-        pixels = MENUBAR_PX if svg.stem.startswith("menubar-") else APP_ICON_PX
-        render(svg, ICONS / f"{svg.stem}.png", pixels)
-        print(f"{svg.stem}.png ({pixels} px)")
+    for svg in sorted((ICONS / "src").glob("AppIcon-*.svg")):
+        render(svg, ICONS / f"{svg.stem}.png", APP_ICON_PX)
+        menubar = svg.stem.replace("AppIcon-", "menubar-")
+        render(svg, ICONS / f"{menubar}.png", MENUBAR_PX, ICON_BODY)
+        print(f"{svg.stem}.png ({APP_ICON_PX} px), {menubar}.png ({MENUBAR_PX} px)")
     make_icns(ICONS / "src" / f"{ICNS_SOURCE}.svg", ICONS / "Udjath.icns")
     print("Udjath.icns")
 

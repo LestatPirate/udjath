@@ -31,6 +31,7 @@ OPTIONS = {
         "NSHumanReadableCopyright": "© 2026 Alex Felizardo. Licença MIT.",
     },
     "packages": ["rumps"],
+    "includes": ["ServiceManagement"],
 }
 
 setup(
