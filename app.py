@@ -18,7 +18,7 @@ from known_resolutions import KNOWN_RESOLUTIONS
 class UdjathApp(rumps.App):
 
     def __init__(self):
-        super().__init__("Udjath", icon=icons.menubar_icon_path(), template=False, quit_button="Sair")
+        super().__init__("Udjath", icon=icons.menubar_icon_path(), template=False, quit_button=None)
         icons.apply_app_icon()
         login_item.enable_on_first_run()
         self.menu.clear()
@@ -61,6 +61,8 @@ class UdjathApp(rumps.App):
                 self.menu.add(None)
 
             available = {(m.width, m.height) for m in dm.list_modes(display.display_id)}
+            if current is not None:
+                available.add((current.width, current.height))
             for width, height in KNOWN_RESOLUTIONS:
                 label = f"    {width} x {height}"
                 if (width, height) not in available:
@@ -94,7 +96,12 @@ class UdjathApp(rumps.App):
     def _build_icon_menu(self) -> rumps.MenuItem:
         menu = rumps.MenuItem("Ícone")
         for icon_id, title in icons.APP_ICONS:
-            item = rumps.MenuItem(title, callback=self._make_app_icon_handler(icon_id))
+            item = rumps.MenuItem(
+                title,
+                callback=self._make_app_icon_handler(icon_id),
+                icon=icons.menubar_icon_path(icon_id),
+                dimensions=(18, 18),
+            )
             item.state = int(icon_id == icons.current_app_icon())
             menu.add(item)
         return menu
