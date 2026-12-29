@@ -16,6 +16,7 @@ from Cocoa import NSApplication, NSBundle, NSImage, NSUserDefaults, NSWorkspace
 
 # (id, título no menu); o primeiro é o original (o .icns do pacote).
 APP_ICONS: list[tuple[str, str]] = [
+    ("Pedra", "Pedra"),
     ("Classico", "Clássico"),
     ("Ultrawide", "Ultrawide"),
     ("Turquesa", "Turquesa"),

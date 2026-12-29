@@ -1,14 +1,19 @@
-"""Gera os ícones a partir dos SVG em icons/src (só é preciso correr quando os SVG mudam):
+"""Gera os ícones (só é preciso correr quando os desenhos mudam):
 
     ./venv/bin/python3 tools/make_icons.py
 
-Produz icons/AppIcon-*.png (512 px, escolhidos no menu "Ícone"), icons/menubar-*.png
-(o mesmo ícone sem a margem, para a barra de menu) e icons/Udjath.icns (ícone do
-.app, o Clássico).
+O original é a pedra gravada (scripts/make-relevo.swift), no modelo do Toth:
+- com textura, para o site, o README e a divulgação: docs/brand/UdjathLogo.png (não entra na app);
+- sem textura, o ícone da app: icons/AppIcon-Pedra.png e icons/Udjath.icns, com contorno
+  médio a partir de 256 px e forte até 128 px, para não ficar borrado;
+- simplificado (icons/src/Pedra-pequeno.svg), para a barra de menu: icons/menubar-Pedra.png.
+Os alternativos vêm dos SVG em icons/src: icons/AppIcon-*.png (512 px) e icons/menubar-*.png
+(o mesmo ícone sem a margem).
 """
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -24,11 +29,12 @@ from Cocoa import (
     NSZeroRect,
 )
 
-ICONS = Path(__file__).resolve().parent.parent / "icons"
+ROOT = Path(__file__).resolve().parent.parent
+ICONS = ROOT / "icons"
+BRAND = ROOT / "docs" / "brand"
 APP_ICON_PX = 512
 MENUBAR_PX = 60  # 20 pt @3x
-ICNS_SOURCE = "AppIcon-Classico"
-ICNS_SIZES = [16, 32, 128, 256, 512]
+BRAND_PX = 512
 
 
 # O corpo do ícone na tela de 1024 dos SVG (grelha de ícones do macOS: 824 de corpo, 100 de margem).
@@ -51,24 +57,47 @@ def render(svg: Path, png: Path, pixels: int, source=NSZeroRect) -> None:
     rep.representationUsingType_properties_(NSPNGFileType, {}).writeToFile_atomically_(str(png), True)
 
 
-def make_icns(svg: Path, icns: Path) -> None:
+def make_icns(big: Path, medium: Path, icns: Path) -> None:
+    # Só a partir de 64 px: um desenho próprio de 16 ou 32 px sai dentro de uma moldura cinzenta
+    # (o macOS não lhe reconhece a forma); sem eles, o sistema reduz o de 64 e não há moldura.
     with tempfile.TemporaryDirectory() as tmp:
         iconset = Path(tmp) / "Udjath.iconset"
         iconset.mkdir()
-        for size in ICNS_SIZES:
-            render(svg, iconset / f"icon_{size}x{size}.png", size)
-            render(svg, iconset / f"icon_{size}x{size}@2x.png", size * 2)
+        for size in (32, 128, 256, 512):
+            for scale in (1, 2):
+                pixels = size * scale
+                if pixels < 64:
+                    continue
+                name = f"icon_{size}x{size}" + ("@2x" if scale == 2 else "")
+                render(medium if pixels <= 128 else big, iconset / f"{name}.png", pixels)
         subprocess.run(["iconutil", "-c", "icns", str(iconset), "-o", str(icns)], check=True)
 
 
+def make_stone() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        tool = Path(tmp) / "make-relevo"
+        subprocess.run(["swiftc", "-O", str(ROOT / "scripts" / "make-relevo.swift"), "-o", str(tool)], check=True)
+        big, medium, texture = (Path(tmp) / f"{name}.png" for name in ("grande", "medio", "textura"))
+        subprocess.run([str(tool), str(big), "5", "liso"], check=True)
+        subprocess.run([str(tool), str(medium), "9", "liso"], check=True)
+        subprocess.run([str(tool), str(texture), "5"], check=True)
+        render(big, ICONS / "AppIcon-Pedra.png", APP_ICON_PX)
+        render(ICONS / "src" / "Pedra-pequeno.svg", ICONS / "menubar-Pedra.png", MENUBAR_PX, ICON_BODY)
+        make_icns(big, medium, ICONS / "Udjath.icns")
+        render(texture, BRAND / "UdjathLogo.png", BRAND_PX)
+    print("AppIcon-Pedra.png, menubar-Pedra.png, Udjath.icns, docs/brand/UdjathLogo.png")
+
+
 def main() -> None:
+    make_stone()
     for svg in sorted((ICONS / "src").glob("AppIcon-*.svg")):
         render(svg, ICONS / f"{svg.stem}.png", APP_ICON_PX)
         menubar = svg.stem.replace("AppIcon-", "menubar-")
         render(svg, ICONS / f"{menubar}.png", MENUBAR_PX, ICON_BODY)
         print(f"{svg.stem}.png ({APP_ICON_PX} px), {menubar}.png ({MENUBAR_PX} px)")
-    make_icns(ICONS / "src" / f"{ICNS_SOURCE}.svg", ICONS / "Udjath.icns")
-    print("Udjath.icns")
+    # os ícones à escolha, para o site e o README
+    for png in sorted(ICONS.glob("AppIcon-*.png")):
+        shutil.copyfile(png, BRAND / png.name)
 
 
 if __name__ == "__main__":
