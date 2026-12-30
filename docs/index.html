@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Udjath — Switch display resolution on the Mac from the menu bar (free, open source)</title>
-<meta name="description" content="Udjath is a free, open-source macOS menu bar app that switches display resolution, including ultrawide 3440x1440 and hidden HiDPI modes, with confirmation and automatic revert.">
+<title>Udjath Resolution — Switch display resolution on the Mac from the menu bar (free, open source)</title>
+<meta name="description" content="Udjath Resolution is a free, open-source macOS menu bar app that switches display resolution, including ultrawide 3440x1440 and hidden HiDPI modes, with confirmation and automatic revert.">
 <link rel="canonical" href="https://lestatpirate.github.io/udjath/">
 <link rel="alternate" hreflang="en" href="https://lestatpirate.github.io/udjath/">
 <link rel="alternate" hreflang="pt" href="https://lestatpirate.github.io/udjath/pt/">
@@ -12,12 +12,12 @@
 <link rel="icon" href="brand/UdjathLogo.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lestatpirate.github.io/udjath/">
-<meta property="og:title" content="Udjath — display resolution, in the menu bar">
+<meta property="og:title" content="Udjath Resolution — display resolution, in the menu bar">
 <meta property="og:description" content="Switch your Mac's display resolution in one click, with automatic revert. Local and free (MIT).">
 <meta property="og:image" content="https://lestatpirate.github.io/udjath/brand/UdjathLogo.png">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Udjath","operatingSystem":"macOS","applicationCategory":"UtilitiesApplication","softwareVersion":"0.2.2","url":"https://lestatpirate.github.io/udjath/","downloadUrl":"https://github.com/LestatPirate/udjath/releases/download/v0.2.2/Udjath-0.2.2.zip","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Alex Felizardo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Udjath Resolution","operatingSystem":"macOS","applicationCategory":"UtilitiesApplication","softwareVersion":"0.2.3","url":"https://lestatpirate.github.io/udjath/","downloadUrl":"https://github.com/LestatPirate/udjath/releases/download/v0.2.3/Udjath-0.2.3.zip","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Alex Felizardo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
 :root{
@@ -96,6 +96,7 @@ code{background:var(--bg2);border:1px solid var(--line);border-radius:6px;paddin
 footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
 footer a{color:var(--muted);text-decoration:underline}
 .sm{font-size:13px;color:var(--muted)}
+.hero h1 small{display:block;font-size:.4em;letter-spacing:.62em;margin:10px 0 0 .62em;color:var(--muted);font-weight:600}
 .menu{max-width:400px;margin:40px auto 0;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35);padding:8px;font-size:14px}
 .menu div{padding:5px 12px;border-radius:6px;white-space:nowrap}
 .menu .h{color:var(--muted);font-weight:600}
@@ -116,7 +117,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <header class="top">
   <div class="wrap">
     <img src="brand/UdjathLogo.png" alt="">
-    <span class="brand">UDJATH</span>
+    <span class="brand">UDJATH RESOLUTION</span>
     <nav>
       <a class="nl" href="#funcoes">Features</a>
       <a class="nl" href="#icones">Icons</a>
@@ -129,18 +130,18 @@ footer a{color:var(--muted);text-decoration:underline}
 
 <main>
 <div class="hero wrap">
-  <img class="logo" src="brand/UdjathLogo.png" alt="Udjath" style="box-shadow:none;border-radius:0">
-  <h1>U D J A T H</h1>
+  <img class="logo" src="brand/UdjathLogo.png" alt="Udjath Resolution" style="box-shadow:none;border-radius:0">
+  <h1>U D J A T H<small>RESOLUTION</small></h1>
   <p class="tag">Display resolution, in the menu bar.</p>
   <p class="sub">
     Switch the resolution of any Mac display in one click, including ultrawide and modes macOS hides. If the picture looks wrong, the app reverts by itself. No account, no network, no telemetry. Free software (MIT).
   </p>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/LestatPirate/udjath/releases/download/v0.2.2/Udjath-0.2.2.zip">⬇︎ Download for macOS</a>
+    <a class="btn primary" href="https://github.com/LestatPirate/udjath/releases/download/v0.2.3/Udjath-0.2.3.zip">⬇︎ Download for macOS</a>
     <a class="btn" href="https://github.com/LestatPirate/udjath">Source on GitHub</a>
     <a class="btn paypal" href="https://paypal.me/lestat013">♥ Support on PayPal</a>
   </div>
-  <p class="note">Apple Silicon and Intel · version 0.2.2 · <a href="https://github.com/LestatPirate/udjath/releases">all releases</a></p>
+  <p class="note">Apple Silicon and Intel · version 0.2.3 · <a href="https://github.com/LestatPirate/udjath/releases">all releases</a></p>
   <div class="menu">
     <div class="h">External display — current: 3440 x 1440</div>
     <div>&nbsp;&nbsp;&nbsp;1920 x 1080</div>
@@ -168,7 +169,7 @@ footer a{color:var(--muted);text-decoration:underline}
       <div class="card"><div class="ic">✏️</div><h3>Rename a display</h3><p>Saves a name of your choice at system level, visible in Settings → Displays. It asks for the administrator password through the macOS dialog.</p></div>
       <div class="card"><div class="ic">🔒</div><h3>100% local</h3><p>It makes no network requests and has no account or telemetry. The code is open.</p></div>
     </div>
-    <p class="sm" style="text-align:center;margin-top:18px">Udjath only shows resolutions macOS considers supported by the connected display. It does not force modes the monitor does not advertise.</p>
+    <p class="sm" style="text-align:center;margin-top:18px">Udjath Resolution only shows resolutions macOS considers supported by the connected display. It does not force modes the monitor does not advertise.</p>
   </div>
 </section>
 
@@ -190,8 +191,8 @@ footer a{color:var(--muted);text-decoration:underline}
     <h2>Install</h2>
     <p class="lead">Apple Silicon and Intel.</p>
     <div class="steps">
-      <div class="card"><h3>Download</h3><p>Download <a href="https://github.com/LestatPirate/udjath/releases/download/v0.2.2/Udjath-0.2.2.zip"><code>Udjath-0.2.2.zip</code></a>, unzip and drag <code>Udjath.app</code> to Applications.</p></div>
-      <div class="card"><h3>First launch</h3><p>The app is not notarized: macOS shows “Udjath Not Opened”. Click Done, go to System Settings → Privacy &amp; Security → Security → <strong>Open Anyway</strong>.</p></div>
+      <div class="card"><h3>Download</h3><p>Download <a href="https://github.com/LestatPirate/udjath/releases/download/v0.2.3/Udjath-0.2.3.zip"><code>Udjath-0.2.3.zip</code></a>, unzip and drag <code>Udjath Resolution.app</code> to Applications.</p></div>
+      <div class="card"><h3>First launch</h3><p>The app is not notarized: macOS shows “Udjath Resolution Not Opened”. Click Done, go to System Settings → Privacy &amp; Security → Security → <strong>Open Anyway</strong>.</p></div>
       <div class="card"><h3>Use</h3><p>The eye appears in the menu bar (the app has no Dock icon). Click it and choose the resolution.</p></div>
     </div>
     <p class="sm" style="text-align:center;margin-top:18px">Uninstall: quit the app from its menu and drag it to the Trash.</p>
@@ -220,7 +221,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <section style="padding-top:0">
   <div class="wrap">
     <div class="support">
-      <h2>☕ Enjoying Udjath?</h2>
+      <h2>☕ Enjoying Udjath Resolution?</h2>
       <p>The project is free and open, and will stay that way. If you would like to help keep it going, you can support it voluntarily. Nothing in the app depends on it.</p>
       <a class="btn paypal" href="https://paypal.me/lestat013">♥ Support on PayPal</a>
     </div>
@@ -231,7 +232,7 @@ footer a{color:var(--muted);text-decoration:underline}
 <footer>
   <div class="wrap">
     <p>© 2026 Alex Felizardo · <a href="https://github.com/LestatPirate/udjath/blob/main/LICENSE">MIT</a> · <a href="https://github.com/LestatPirate/udjath/blob/main/TRADEMARKS.md">Trademarks</a></p>
-    <p>In Egyptian mythology, the udjat is the Eye of Horus: a symbol of sight, protection and of what is made whole again. Udjath looks after what your screen shows.</p>
+    <p>In Egyptian mythology, the udjat is the Eye of Horus: a symbol of sight, protection and of what is made whole again. Udjath Resolution looks after what your screen shows.</p>
   </div>
 </footer>
 
