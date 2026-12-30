@@ -9,7 +9,9 @@ from __future__ import annotations
 from Cocoa import NSBundle, NSUserDefaults
 
 _CONFIGURED_KEY = "loginItemConfigured"
+_DISABLED_KEY = "loginItemDisabled"
 _STATUS_ENABLED = 1  # SMAppServiceStatusEnabled
+_STATUS_NOT_FOUND = 3  # SMAppServiceStatusNotFound
 
 
 def _service():
@@ -43,15 +45,26 @@ def set_enabled(enabled: bool) -> str | None:
         ok, error = service.registerAndReturnError_(None)
     else:
         ok, error = service.unregisterAndReturnError_(None)
-    return None if ok else str(error.localizedDescription())
+    if not ok:
+        return str(error.localizedDescription())
+    NSUserDefaults.standardUserDefaults().setBool_forKey_(not enabled, _DISABLED_KEY)
+    return None
 
 
 def enable_on_first_run() -> None:
     """Na primeira abertura liga a opção; depois disso respeita o que o
     utilizador escolher no menu ou nas Definições do Sistema.
+
+    Se a app mudou de nome ou de pasta, o macOS deixa de a encontrar no
+    registo («not found») e tentaria abrir o caminho antigo: volta a registá-la,
+    a não ser que o utilizador tenha desligado a opção.
     """
     defaults = NSUserDefaults.standardUserDefaults()
-    if not available() or defaults.boolForKey_(_CONFIGURED_KEY):
+    service = _service()
+    if service is None:
         return
-    defaults.setBool_forKey_(True, _CONFIGURED_KEY)
-    set_enabled(True)
+    first_run = not defaults.boolForKey_(_CONFIGURED_KEY)
+    moved = service.status() == _STATUS_NOT_FOUND and not defaults.boolForKey_(_DISABLED_KEY)
+    if first_run or moved:
+        defaults.setBool_forKey_(True, _CONFIGURED_KEY)
+        set_enabled(True)

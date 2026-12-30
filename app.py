@@ -1,4 +1,4 @@
-"""Udjath — menu bar app: switch monitor resolution (internal or external),
+"""Udjath Resolution — menu bar app: switch monitor resolution (internal or external),
 with a countdown confirmation that auto-reverts on timeout, like macOS's
 own display-change dialog.
 """
@@ -18,7 +18,7 @@ from known_resolutions import KNOWN_RESOLUTIONS
 class UdjathApp(rumps.App):
 
     def __init__(self):
-        super().__init__("Udjath", icon=icons.menubar_icon_path(), template=False, quit_button=None)
+        super().__init__("Udjath Resolution", icon=icons.menubar_icon_path(), template=False, quit_button=None)
         icons.apply_app_icon()
         login_item.enable_on_first_run()
         self.menu.clear()

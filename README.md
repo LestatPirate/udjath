@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/brand/UdjathLogo.png" alt="Udjath" width="120">
+<img src="docs/brand/UdjathLogo.png" alt="Udjath Resolution" width="120">
 
 # U D J A T H
+
+#### R E S O L U T I O N
 
 ### A resolução do ecrã, na barra de menu.
 *Display resolution, in the menu bar.*
@@ -12,7 +14,7 @@
 
 <br>
 
-[![Descarregar](https://img.shields.io/badge/DESCARREGAR-v0.2.2-111111?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
+[![Descarregar](https://img.shields.io/badge/DESCARREGAR-v0.2.3-111111?style=for-the-badge&logo=apple&logoColor=white)](../../releases/latest)
 [![Site](https://img.shields.io/badge/SITE-lestatpirate.github.io%2Fudjath-111111?style=for-the-badge&logo=github&logoColor=white)](https://lestatpirate.github.io/udjath/)
 [![Licença](https://img.shields.io/badge/LICEN%C3%87A-MIT-111111?style=for-the-badge)](LICENSE)
 [![Apoiar](https://img.shields.io/badge/APOIAR-PayPal-0070BA?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/lestat013)
@@ -47,8 +49,8 @@ App de barra de menu para macOS que muda a resolução do ecrã (interno ou exte
 
 ### Instalação
 
-1. Descarregue o zip da [última versão](../../releases/latest), descomprima e arraste `Udjath.app` para Aplicações. Apple Silicon e Intel.
-2. A app não está notarizada: na primeira abertura o macOS mostra «Udjath não aberto». Clique OK e vá a Definições do Sistema → Privacidade e Segurança → Segurança → **Abrir mesmo assim**.
+1. Descarregue o zip da [última versão](../../releases/latest), descomprima e arraste `Udjath Resolution.app` para Aplicações. Apple Silicon e Intel.
+2. A app não está notarizada: na primeira abertura o macOS mostra «Udjath Resolution não aberto». Clique OK e vá a Definições do Sistema → Privacidade e Segurança → Segurança → **Abrir mesmo assim**.
 3. O olho aparece na barra de menu. Clique nele e escolha a resolução.
 
 ### Renomear um ecrã
@@ -92,8 +94,8 @@ A macOS menu bar app that switches the display resolution (built-in or external)
 
 ### Install
 
-1. Download the zip from the [latest release](../../releases/latest), unzip and drag `Udjath.app` to Applications. Apple Silicon and Intel.
-2. The app is not notarized: on first launch macOS shows “Udjath Not Opened”. Click Done and go to System Settings → Privacy & Security → Security → **Open Anyway**.
+1. Download the zip from the [latest release](../../releases/latest), unzip and drag `Udjath Resolution.app` to Applications. Apple Silicon and Intel.
+2. The app is not notarized: on first launch macOS shows “Udjath Resolution Not Opened”. Click Done and go to System Settings → Privacy & Security → Security → **Open Anyway**.
 3. The eye appears in the menu bar. Click it and choose the resolution.
 
 ### Limitations
@@ -116,7 +118,7 @@ Python 3.9+ com PyObjC, [rumps](https://github.com/jaredks/rumps) e py2app.
 ```bash
 git clone https://github.com/LestatPirate/udjath.git
 cd udjath
-./scripts/build-app.sh          # cria a venv, gera dist/Udjath.app e o zip
+./scripts/build-app.sh          # cria a venv, gera dist/Udjath Resolution.app e o zip
 ./venv/bin/python3 app.py       # correr sem empacotar
 ```
 

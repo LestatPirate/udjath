@@ -5,7 +5,7 @@ Build with:
 or directly:
     ./venv/bin/python3 setup.py py2app
 
-Produces dist/Udjath.app — a standalone menu bar app (no Dock icon).
+Produces dist/Udjath Resolution.app — a standalone menu bar app (no Dock icon).
 """
 
 import os
@@ -23,8 +23,8 @@ OPTIONS = {
     "iconfile": "icons/Udjath.icns",
     "plist": {
         "LSUIElement": True,
-        "CFBundleName": "Udjath",
-        "CFBundleDisplayName": "Udjath",
+        "CFBundleName": "Udjath Resolution",
+        "CFBundleDisplayName": "Udjath Resolution",
         "CFBundleIdentifier": "io.github.lestatpirate.udjath",
         "CFBundleShortVersionString": VERSION,
         "CFBundleVersion": VERSION,

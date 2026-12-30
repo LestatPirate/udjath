@@ -1,6 +1,6 @@
 #!/bin/bash
 # Copyright © 2026 Alex Felizardo. Licença MIT: ver LICENSE.
-# Gera dist/Udjath.app (+ dist/Udjath-<versão>.zip) com o py2app. Cria a venv se faltar.
+# Gera dist/Udjath Resolution.app (+ dist/Udjath-<versão>.zip) com o py2app. Cria a venv se faltar.
 #
 # Variáveis opcionais:
 #   VERSION=1.0.0
@@ -10,9 +10,9 @@ cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 [ -f "$ROOT/setup.py" ] || { echo "setup.py não encontrado em $ROOT"; exit 1; }
 
-VERSION="${VERSION:-0.2.2}"
+VERSION="${VERSION:-0.2.3}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
-APP="dist/Udjath.app"
+APP="dist/Udjath Resolution.app"
 ZIP="dist/Udjath-$VERSION.zip"
 
 echo "==> 1/4 Ambiente"
